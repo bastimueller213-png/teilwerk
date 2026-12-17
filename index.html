@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- ENTWURF: "noindex" erst entfernen, wenn Impressum und Datenschutz fertig sind und die Seite online gehen soll -->
+<!-- VORSCHAU: "noindex" und den Hinweis "VORSCHAU" oben erst entfernen, wenn das Gewerbe angemeldet ist und die Seite offiziell starten soll -->
 <meta name="robots" content="noindex">
 <title>TEILWERK Konstruktionsbüro – Ersatzteile aus dem 3D-Drucker in Hohenlohe</title>
 <meta name="description" content="Kaputtes Kunststoffteil, das es nicht mehr gibt? TEILWERK konstruiert es neu und druckt es im 3D-Drucker. Für Hof, Werkstatt, Haushalt und Verein: Abholung in Hohenlohe oder Versand in ganz Deutschland.">
@@ -215,6 +215,12 @@
   .legal { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; font-size: 14.5px; color: var(--muted); }
   .legal h3 { font: 700 18px var(--f-head); color: var(--text); margin: 0 0 10px; }
   .legal p { margin: 0 0 8px; }
+  .legal details, .legal details:first-of-type { border: 0; padding: 0; }
+  .legal summary { padding: 6px 0; font: 700 15px var(--f-head); color: var(--text); justify-content: flex-start; }
+  .legal summary::after { margin-left: 8px; }
+  .legal h4 { font: 700 14.5px var(--f-head); color: var(--text); margin: 14px 0 4px; }
+  .legal details p { color: var(--muted); margin: 0 0 8px; }
+  .legal a { color: var(--accent); }
   .ph-text { color: var(--accent); }
 
   /* Handy */
@@ -248,7 +254,7 @@
 </head>
 <body>
 
-<div class="draft">ENTWURF · Platzhalter in [eckigen Klammern] vor dem Veröffentlichen ersetzen · erst mit Impressum und Datenschutzerklärung online stellen</div>
+<div class="draft">VORSCHAU · TEILWERK startet bald, die Seite ist noch nicht offiziell freigeschaltet</div>
 
 <header>
   <div class="wrap bar">
@@ -436,7 +442,7 @@
     <div class="wrap">
       <div class="pos">Pos. 03 — Beispiele</div>
       <h2>Vorher. Nachher.</h2>
-      <p class="intro">Drei typische Teile, wie ich sie nachbaue: links kaputt, rechts neu konstruiert. <span class="ph-text">[Später: echte Vorher-nachher-Fotos deiner Vorzeigeteile ergänzen]</span></p>
+      <p class="intro">Drei typische Teile, wie ich sie nachbaue: links kaputt, rechts neu konstruiert.</p>
       <div class="gallery">
         <figure class="pair" style="margin:0">
           <a href="img/beispiel-01-drehknopf.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img class="pair-img" src="img/beispiel-01-drehknopf.svg" alt="Zeichnung: links ein Drehknopf mit abgebrochenem Stück, rechts der nachgebaute Drehknopf mit 32 mm Durchmesser" width="600" height="356" loading="lazy"></a>
@@ -611,12 +617,30 @@
         <h3>Impressum</h3>
         <p>Angaben gemäß § 5 DDG</p>
         <p class="ph-text">[Vorname Nachname]<br>TEILWERK Konstruktionsbüro<br>[Straße Hausnummer]<br>[PLZ Ort]</p>
-        <p>Telefon: <span class="ph-text">[Nummer]</span><br>E-Mail: <span class="ph-text">[Adresse]</span><br>Wirtschafts-Identifikationsnummer: <span class="ph-text">[sobald vergeben]</span></p>
+        <p>Telefon: <span class="ph-text">[Nummer]</span><br>E-Mail: <span class="ph-text">[Adresse]</span></p>
+        <!-- Nach der Gewerbeanmeldung ergänzen, sobald vergeben: <p>Wirtschafts-Identifikationsnummer: DE…</p> -->
       </div>
       <div id="datenschutz">
         <h3>Datenschutz</h3>
-        <p class="ph-text">[Datenschutzerklärung hier einfügen, z. B. mit einem seriösen Generator erstellen und prüfen. Inhalt u. a.: wer verantwortlich ist, Hosting und Server-Protokolle, Kontakt per WhatsApp, Versand (Adresse geht an den Paketdienst), Rechte der Besucher.]</p>
-        <p>Diese Seite lädt keine Schriften, Videos oder Karten von fremden Servern und setzt keine Cookies.</p>
+        <p>Kurz gesagt: Diese Seite setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und lädt nichts von fremden Servern.</p>
+        <details class="dse">
+          <summary>Datenschutzerklärung lesen</summary>
+          <h4>1. Verantwortlicher</h4>
+          <p><span class="ph-text">[Vorname Nachname]</span>, TEILWERK Konstruktionsbüro, <span class="ph-text">[Straße Hausnummer]</span>, <span class="ph-text">[PLZ Ort]</span><br>Telefon: <span class="ph-text">[Nummer]</span> · E-Mail: <span class="ph-text">[Adresse]</span></p>
+          <h4>2. Aufruf dieser Website (Hosting)</h4>
+          <p>Diese Seite liegt bei GitHub Pages, einem Dienst der GitHub, Inc. (USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten, vor allem deine IP-Adresse sowie Datum, Uhrzeit und die abgerufene Seite. Laut GitHub wird die IP-Adresse dabei aus Sicherheitsgründen protokolliert und gespeichert. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO: mein berechtigtes Interesse, die Seite sicher und zuverlässig bereitzustellen. Dabei können Daten in die USA übermittelt werden. Einzelheiten, auch zur Speicherdauer und zu den Garantien für die Übermittlung, findest du in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+          <h4>3. Cookies, Analyse, eingebundene Inhalte</h4>
+          <p>Keine Cookies, kein Tracking, keine Reichweitenmessung. Schriften, Bilder und Grafiken liegen auf dieser Seite selbst. Es werden keine Inhalte von Google, YouTube, sozialen Netzwerken oder anderen Drittanbietern geladen.</p>
+          <h4>4. Kontakt per WhatsApp, Telefon oder E-Mail</h4>
+          <p>Der WhatsApp-Knopf öffnet WhatsApp, einen Dienst der WhatsApp Ireland Limited (Meta). Daten werden erst übertragen, wenn du mir dort schreibst. Dafür gelten zusätzlich die Datenschutzhinweise von WhatsApp. Ich verarbeite, was du mir schickst (Name, Telefonnummer oder E-Mail-Adresse, Nachrichten, Fotos des Teils), um deine Anfrage zu beantworten und dir ein Angebot zu machen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung eines Vertrags). Wenn du WhatsApp nicht nutzen willst, erreichst du mich auch per Telefon oder E-Mail.</p>
+          <h4>5. Auftrag, Abholung und Versand</h4>
+          <p>Für einen Auftrag verarbeite ich deinen Namen, deine Kontaktdaten und bei Versand deine Anschrift (Art. 6 Abs. 1 lit. b DSGVO). Für den Versand gebe ich Name und Anschrift an den Paketdienst weiter, nur zur Zustellung. Rechnungen und Belege bewahre ich so lange auf, wie es das Handels- und Steuerrecht vorschreibt (Art. 6 Abs. 1 lit. c DSGVO).</p>
+          <h4>6. Speicherdauer</h4>
+          <p>Anfragen, aus denen kein Auftrag wird, lösche ich, sobald sie erledigt sind, spätestens nach einem Jahr. Auftragsdaten lösche ich, sobald ich sie nicht mehr brauche und keine Aufbewahrungspflicht mehr besteht. Die CAD-Datei deines Teils behalte ich für Nachbestellungen. Auf Wunsch lösche ich sie.</p>
+          <h4>7. Deine Rechte</h4>
+          <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen nach Art. 6 Abs. 1 lit. f DSGVO (Art. 21). Schreib mir dazu einfach. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</p>
+          <p>Stand: Dezember 2026</p>
+        </details>
       </div>
     </div>
   </div>
