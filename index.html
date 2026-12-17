@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ENTWURF: "noindex" erst entfernen, wenn Impressum und Datenschutz fertig sind und die Seite online gehen soll -->
+<meta name="robots" content="noindex">
+<title>TEILWERK Konstruktionsbüro – Ersatzteile aus dem 3D-Drucker in Hohenlohe</title>
+<meta name="description" content="Kaputtes Kunststoffteil, das es nicht mehr gibt? TEILWERK konstruiert es neu und druckt es im 3D-Drucker. Für Hof, Werkstatt, Haushalt und Verein: Abholung in Hohenlohe oder Versand in ganz Deutschland.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d3b73'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M16 3v26M3 16h26' stroke='%238fd0ff' stroke-width='1.5'/%3E%3C/svg%3E">
+<style>
+  /* Keine Schriften oder Bilder von fremden Servern: alles lokal (Datenschutz, keine Abmahnfalle) */
+  :root {
+    --bp: #0d3b73;
+    --bp-dark: #0a2f5c;
+    --bp-deep: #082647;
+    --line: rgba(255,255,255,.92);
+    --line-soft: rgba(255,255,255,.35);
+    --grid-s: rgba(255,255,255,.055);
+    --grid-l: rgba(255,255,255,.11);
+    --text: #f3f7fd;
+    --muted: #b8cbe8;
+    --accent: #8fd0ff;
+    --accent-ink: #0a2a52;
+    --f-head: "Bahnschrift", "DIN Alternate", "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+    --f-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --f-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--text);
+    font: 17px/1.6 var(--f-body);
+    background-color: var(--bp);
+    background-image:
+      linear-gradient(var(--grid-l) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-l) 1px, transparent 1px),
+      linear-gradient(var(--grid-s) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-s) 1px, transparent 1px);
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+  .mono { font-family: var(--f-mono); letter-spacing: .02em; }
+
+  /* Hinweis Entwurf */
+  .draft {
+    background: var(--accent); color: var(--accent-ink);
+    font: 600 13px/1.4 var(--f-mono); text-align: center; padding: 7px 14px;
+  }
+
+  /* Kopf */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(8,38,71,.92); backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .bar { display: flex; align-items: center; gap: 18px; height: 66px; }
+  .logo { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+  .logo-name { font: 700 23px/1 var(--f-head); letter-spacing: .22em; }
+  .logo-sub { display: block; font: 11px/1 var(--f-mono); color: var(--muted); letter-spacing: .12em; margin-top: 5px; }
+  nav { margin-left: auto; display: flex; gap: 22px; }
+  nav a { text-decoration: none; font: 500 14px var(--f-mono); color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  nav a:hover { color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 13px 20px; border-radius: 3px; text-decoration: none;
+    font: 700 16px/1 var(--f-head); letter-spacing: .04em;
+    border: 1.5px solid var(--line); transition: transform .15s, background .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-main { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn-ghost { color: var(--text); background: transparent; }
+  .btn-ghost:hover { background: rgba(255,255,255,.08); }
+  .btn-small { padding: 9px 14px; font-size: 14px; white-space: nowrap; }
+
+  /* Hero */
+  .hero { padding: 70px 0 60px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
+  .kicker { font: 600 13px var(--f-mono); color: var(--accent); letter-spacing: .14em; text-transform: uppercase; }
+  h1 {
+    font: 700 clamp(44px, 6.4vw, 78px)/1.02 var(--f-head);
+    letter-spacing: .01em; margin: 14px 0 22px;
+  }
+  h1 span { display: block; }
+  h1 .hl { color: var(--accent); }
+  .lead { font-size: 19px; color: var(--muted); max-width: 33em; margin: 0 0 30px; }
+  .lead strong { color: var(--text); font-weight: 600; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; font: 13px var(--f-mono); color: var(--muted); }
+  .facts span::before { content: "✓ "; color: var(--accent); }
+  .drawing { width: 100%; height: auto; }
+  .drawing .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.2s ease-out forwards; }
+  .drawing .late { opacity: 0; animation: fade .8s 1.6s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .drawing .draw { animation: none; stroke-dashoffset: 0; }
+    .drawing .late { animation: none; opacity: 1; }
+  }
+
+  /* Abschnitte */
+  section { padding: 76px 0; border-top: 1px solid var(--line-soft); scroll-margin-top: 66px; }
+  section.dark { background: rgba(8,38,71,.55); }
+  .pos { font: 600 13px var(--f-mono); color: var(--accent); letter-spacing: .14em; text-transform: uppercase; }
+  h2 { font: 700 clamp(32px, 4vw, 46px)/1.1 var(--f-head); margin: 10px 0 14px; }
+  .intro { color: var(--muted); max-width: 40em; margin: 0 0 40px; }
+
+  /* Karten mit Ecken wie auf einer Zeichnung */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .card {
+    position: relative; padding: 26px 24px 24px;
+    border: 1px solid var(--line-soft); background: rgba(255,255,255,.035);
+  }
+  .card::before, .card::after {
+    content: ""; position: absolute; width: 14px; height: 14px; border-color: var(--accent); border-style: solid;
+  }
+  .card::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .card::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+  .card h3 { font: 700 22px/1.2 var(--f-head); margin: 16px 0 8px; letter-spacing: .02em; }
+  .card p { margin: 0 0 14px; color: var(--muted); font-size: 16px; }
+  .card .tags { font: 12.5px var(--f-mono); color: var(--accent); }
+  .icon { width: 44px; height: 44px; }
+
+  /* Ablauf */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line-soft); }
+  .step { padding: 26px 22px; border-right: 1px solid var(--line-soft); position: relative; }
+  .step:last-child { border-right: 0; }
+  .step .num { font: 700 46px/1 var(--f-head); color: transparent; -webkit-text-stroke: 1.3px var(--line); }
+  .step h3 { font: 700 21px/1.2 var(--f-head); margin: 14px 0 8px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .step:not(:last-child)::after {
+    content: "→"; position: absolute; right: -11px; top: 30px; z-index: 1;
+    background: var(--bp); color: var(--accent); font: 700 18px/22px var(--f-mono); width: 22px; text-align: center;
+  }
+
+  /* Vorher-nachher Platzhalter */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+  .pair { border: 1px solid var(--line-soft); padding: 14px; background: rgba(255,255,255,.03); }
+  .pair-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ph {
+    aspect-ratio: 1; position: relative; display: grid; place-items: center; text-align: center;
+    border: 1.5px dashed var(--line-soft); font: 12px/1.4 var(--f-mono); color: var(--muted); padding: 10px;
+    background:
+      linear-gradient(to top right, transparent calc(50% - .5px), var(--line-soft) 50%, transparent calc(50% + .5px)),
+      linear-gradient(to top left, transparent calc(50% - .5px), var(--line-soft) 50%, transparent calc(50% + .5px));
+  }
+  .ph span { background: var(--bp); padding: 3px 6px; }
+  .pair-img { display: block; width: 100%; height: auto; }
+  .pair figcaption { margin-top: 12px; font: 14px var(--f-mono); }
+  .pair figcaption b { color: var(--accent); font-weight: 600; }
+
+  /* Tabelle wie eine Stückliste */
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, td { border: 1px solid var(--line-soft); padding: 13px 15px; text-align: left; vertical-align: top; }
+  th { font: 600 12.5px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: rgba(255,255,255,.04); }
+  td.mono { white-space: nowrap; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.mat { min-width: 960px; }
+  table.mat th, table.mat td { white-space: nowrap; }
+  table.mat td.use { white-space: normal; min-width: 300px; }
+  table.mat th:first-child, table.mat td:first-child { position: sticky; left: 0; z-index: 1; background: #0b3466; }
+  table.mat tr.grp td { font: 600 12px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: #0a2f5c; padding: 9px 15px; }
+  table.mat tr.grp td { position: static; }
+  table.mat tr.grp td span { display: inline-block; position: sticky; left: 15px; }
+  .dots { font-size: 15px; letter-spacing: .14em; }
+  .dots .on { color: var(--accent); }
+  .dots .off { color: rgba(255,255,255,.25); }
+  .swipe { display: none; font-size: 12.5px; color: var(--accent); margin: -24px 0 10px; }
+  @media (max-width: 900px) { .swipe { display: block; } }
+
+  /* Preise */
+  .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+  .price-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-soft); }
+  .price-list li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+  .price-list li b { font: 700 19px var(--f-head); color: var(--accent); white-space: nowrap; }
+  .calc { border: 1.5px solid var(--accent); padding: 22px 24px; font: 15px/1.9 var(--f-mono); background: rgba(143,208,255,.08); }
+  .calc .row { display: flex; justify-content: space-between; gap: 12px; }
+  .calc .sum { border-top: 1.5px solid var(--accent); margin-top: 8px; padding-top: 8px; font-weight: 700; color: var(--accent); }
+  .note { font-size: 14px; color: var(--muted); margin-top: 16px; }
+
+  /* Nicht-Liste */
+  .nogo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
+  .nogo li { border: 1px solid var(--line-soft); padding: 12px 14px; font-size: 15.5px; display: flex; gap: 10px; align-items: baseline; }
+  .nogo li::before { content: "✕"; color: var(--accent); font: 700 14px var(--f-mono); }
+
+  /* Über mich */
+  .about { display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: center; }
+  .about .ph { aspect-ratio: 4/5; }
+
+  /* Fragen */
+  details { border-bottom: 1px solid var(--line-soft); padding: 4px 0; }
+  details:first-of-type { border-top: 1px solid var(--line-soft); }
+  summary { cursor: pointer; list-style: none; padding: 16px 0; font: 700 20px var(--f-head); display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: var(--f-mono); color: var(--accent); }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 0 0 18px; color: var(--muted); max-width: 46em; }
+
+  /* Kontakt */
+  .contact { text-align: center; padding: 90px 0; }
+  .contact h2 { font-size: clamp(36px, 5vw, 58px); }
+  .contact .intro { margin: 0 auto 34px; }
+  .contact .btn-main { font-size: 19px; padding: 17px 28px; }
+
+  /* Schriftfeld als Fußzeile */
+  footer { border-top: 1px solid var(--line-soft); padding: 40px 0 50px; background: rgba(8,38,71,.7); }
+  .titleblock { display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr; border: 1.5px solid var(--line); font: 13.5px/1.5 var(--f-mono); }
+  .titleblock > div { padding: 12px 14px; border-right: 1px solid var(--line-soft); }
+  .titleblock > div:last-child { border-right: 0; }
+  .titleblock small { display: block; font-size: 10.5px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 3px; }
+  .titleblock .brand { font: 700 20px/1.2 var(--f-head); letter-spacing: .18em; }
+  .legal { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; font-size: 14.5px; color: var(--muted); }
+  .legal h3 { font: 700 18px var(--f-head); color: var(--text); margin: 0 0 10px; }
+  .legal p { margin: 0 0 8px; }
+  .ph-text { color: var(--accent); }
+
+  /* Handy */
+  @media (max-width: 900px) {
+    .hero-grid, .price-grid, .about, .legal { grid-template-columns: 1fr; }
+    .hero { padding-top: 40px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .step:nth-child(2) { border-right: 0; }
+    .step:nth-child(-n+2) { border-bottom: 1px solid var(--line-soft); }
+    .step:nth-child(2)::after { display: none; }
+    .about .ph { max-width: 240px; }
+    .titleblock { grid-template-columns: 1fr 1fr; }
+    .titleblock > div:nth-child(2) { border-right: 0; }
+    .titleblock > div:nth-child(-n+2) { border-bottom: 1px solid var(--line-soft); }
+  }
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .bar .btn-small { margin-left: auto; }
+    section { padding: 56px 0; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .steps { grid-template-columns: 1fr; }
+    .step { border-right: 0 !important; border-bottom: 1px solid var(--line-soft); }
+    .step:last-child { border-bottom: 0; }
+    .step::after { display: none; }
+    .logo-sub { display: none; }
+    td, th { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="draft">ENTWURF · Platzhalter in [eckigen Klammern] vor dem Veröffentlichen ersetzen · erst mit Impressum und Datenschutzerklärung online stellen</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="TEILWERK Startseite">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect x="1" y="1" width="32" height="32" fill="none" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="17" cy="17" r="9" fill="none" stroke="#fff" stroke-width="2"/>
+        <path d="M17 4v26M4 17h26" stroke="#8fd0ff" stroke-width="1.3" stroke-dasharray="5 2 1.5 2"/>
+      </svg>
+      <span><span class="logo-name">TEILWERK</span><span class="logo-sub">KONSTRUKTIONSBÜRO</span></span>
+    </a>
+    <nav aria-label="Hauptmenü">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#preise">Preise</a>
+      <a href="#fragen">Fragen</a>
+    </nav>
+    <a class="btn btn-main btn-small" href="#kontakt">Foto schicken</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">Konstruktion &amp; 3D-Druck · Hohenlohe</div>
+        <h1><span>Konstruiert.</span><span>Gedruckt.</span><span class="hl">Passt.</span></h1>
+        <p class="lead">Dein Kunststoffteil ist kaputt und <strong>nirgends mehr zu bekommen?</strong> Ich messe es aus, konstruiere es neu und drucke es im 3D-Drucker. Für Hof, Werkstatt, Haushalt und Verein, zum Abholen in Hohenlohe oder per Post in ganz Deutschland.</p>
+        <div class="cta-row">
+          <a class="btn btn-main" href="https://wa.me/49XXXXXXXXXXX?text=Hallo%20Basti%2C%20ich%20habe%20ein%20Teil%20f%C3%BCr%20dich%3A">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 5.3 15.6A8.3 8.3 0 1 1 8.6 18.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Foto per WhatsApp schicken
+          </a>
+          <a class="btn btn-ghost" href="#ablauf">So läuft's ab</a>
+        </div>
+        <div class="facts"><span>Festpreis vorab</span><span>Probedruck inklusive</span><span>Datei bleibt gespeichert</span><span>Abholung oder Versand</span></div>
+      </div>
+
+      <!-- Technische Zeichnung eines Drehknopfs -->
+      <svg class="drawing" viewBox="0 0 520 380" role="img" aria-label="Technische Zeichnung eines nachkonstruierten Drehknopfs mit Maßen">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,1.5 L9,5 L0,8.5 Z" fill="#8fd0ff"/>
+          </marker>
+        </defs>
+
+        <!-- Mittellinien -->
+        <g stroke="#fff" stroke-opacity=".55" stroke-width="1" stroke-dasharray="16 4 2 4" fill="none">
+          <line x1="40" y1="165" x2="262" y2="165"/>
+          <line x1="150" y1="52" x2="150" y2="278"/>
+          <line x1="312" y1="165" x2="462" y2="165"/>
+        </g>
+
+        <!-- Vorderansicht -->
+        <g fill="none" stroke="#fff">
+          <circle class="draw" pathLength="1" cx="150" cy="165" r="90" stroke-width="2"/>
+          <circle cx="150" cy="165" r="86" stroke-width="8" stroke-opacity=".8" stroke-dasharray="6 16.52" class="late"/>
+          <circle class="draw" pathLength="1" cx="150" cy="165" r="60" stroke-width="1" stroke-opacity=".6"/>
+          <path class="draw" pathLength="1" d="M133.06,148 L166.94,148 A24,24 0 1 1 133.06,148 Z" stroke-width="2"/>
+        </g>
+
+        <!-- Seitenansicht -->
+        <g fill="none" stroke="#fff">
+          <path class="draw" pathLength="1" d="M441,75 L341,75 Q330,75 330,86 L330,244 Q330,255 341,255 L441,255 Z" stroke-width="2"/>
+          <g stroke-opacity=".22" stroke-width="1" class="late">
+            <line x1="346" y1="79" x2="346" y2="251"/><line x1="360" y1="79" x2="360" y2="251"/>
+            <line x1="374" y1="79" x2="374" y2="251"/><line x1="388" y1="79" x2="388" y2="251"/>
+            <line x1="402" y1="79" x2="402" y2="251"/><line x1="416" y1="79" x2="416" y2="251"/>
+            <line x1="430" y1="79" x2="430" y2="251"/>
+          </g>
+          <g stroke-dasharray="6 4" stroke-width="1.3" class="late">
+            <line x1="373.5" y1="141" x2="441" y2="141"/>
+            <line x1="373.5" y1="189" x2="441" y2="189"/>
+            <line x1="373.5" y1="141" x2="373.5" y2="189"/>
+          </g>
+        </g>
+
+        <!-- Bemaßung -->
+        <g class="late" stroke="#8fd0ff" stroke-width="1" fill="none">
+          <line x1="60" y1="172" x2="60" y2="304"/>
+          <line x1="240" y1="172" x2="240" y2="304"/>
+          <line x1="60" y1="296" x2="240" y2="296" marker-start="url(#arr)" marker-end="url(#arr)"/>
+          <line x1="330" y1="70" x2="330" y2="40"/>
+          <line x1="441" y1="70" x2="441" y2="40"/>
+          <line x1="330" y1="48" x2="441" y2="48" marker-start="url(#arr)" marker-end="url(#arr)"/>
+          <line x1="373.5" y1="194" x2="373.5" y2="284"/>
+          <line x1="441" y1="260" x2="441" y2="284"/>
+          <line x1="373.5" y1="276" x2="441" y2="276" marker-start="url(#arr)" marker-end="url(#arr)"/>
+          <polyline points="334,251 312,280 288,280"/>
+        </g>
+        <g class="late" fill="#8fd0ff" font-family="ui-monospace, Consolas, monospace" font-size="15" text-anchor="middle">
+          <text x="150" y="288">Ø 32</text>
+          <text x="385.5" y="40">18</text>
+          <text x="407" y="268">12</text>
+          <text x="286" y="275" text-anchor="end">R 2</text>
+        </g>
+
+        <!-- Schriftfeld -->
+        <g class="late" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#fff">
+          <rect x="296" y="300" width="214" height="72" fill="rgba(8,38,71,.6)" stroke="#fff" stroke-width="1.5"/>
+          <line x1="296" y1="324" x2="510" y2="324" stroke="#fff" stroke-opacity=".5"/>
+          <line x1="296" y1="348" x2="510" y2="348" stroke="#fff" stroke-opacity=".5"/>
+          <line x1="424" y1="300" x2="424" y2="372" stroke="#fff" stroke-opacity=".5"/>
+          <text x="303" y="316">Drehknopf (Nachbau)</text>
+          <text x="431" y="316">Blatt 1/1</text>
+          <text x="303" y="340">Werkstoff: PETG</text>
+          <text x="431" y="340">M 2:1</text>
+          <text x="303" y="365" fill="#8fd0ff" font-weight="700" letter-spacing="2">TEILWERK</text>
+          <text x="431" y="365">Passt.</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- LEISTUNGEN -->
+  <section id="leistungen" class="dark">
+    <div class="wrap">
+      <div class="pos">Pos. 01 — Leistungen</div>
+      <h2>Was ich für dich baue</h2>
+      <p class="intro">Kleine Teile, große Wirkung: Wenn ein Kunststoffteil fehlt, steht oft eine ganze Maschine. Ich mache das Teil neu, genau auf dein Maß.</p>
+      <div class="cards">
+        <article class="card">
+          <svg class="icon" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><circle cx="22" cy="22" r="15"/><path d="M22 7 19 16l6 5-4 7 3 9" stroke="#8fd0ff"/></svg>
+          <h3>Ersatzteile nachbauen</h3>
+          <p>Knöpfe, Clips, Kappen, Blenden, Abdeckungen: Was abgebrochen oder verloren ist, konstruiere ich neu, auch ohne Originalzeichnung.</p>
+          <div class="tags">Drehknopf · Batteriedeckel · Kabelclip</div>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M8 6v32h30v-8H16V6Z"/><circle cx="12" cy="14" r="2" stroke="#8fd0ff"/><circle cx="29" cy="34" r="2" stroke="#8fd0ff"/></svg>
+          <h3>Halter &amp; Adapter</h3>
+          <p>Handyhalter für die Kabine, Adapter zwischen zwei Systemen, Halter für Werkzeug und Technik, alles passgenau für deinen Platz.</p>
+          <div class="tags">Tablet-Halter · Kabelführung · Wandhalter</div>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M4 33h36v6H4Z"/><path d="M7 33V15h8v18M29 33V15h8v18"/><rect x="17" y="21" width="10" height="12" stroke="#8fd0ff"/><path d="M37 22h5" stroke="#8fd0ff"/></svg>
+          <h3>Vorrichtungen</h3>
+          <p>Vorrichtungen zum Spannen, Ausrichten, Bohren und Montieren, für Werkstatt und Hof. Spart Zeit bei allem, was du öfter machst.</p>
+          <div class="tags">Bohrvorrichtung · Spannvorrichtung · Montagehilfe</div>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M12 40V5"/><path d="M12 6h22l-6 7 6 7H12" stroke="#8fd0ff"/><path d="M6 40h14"/></svg>
+          <h3>Für Vereine</h3>
+          <p>Halter, Abdeckungen und Kleinteile für Sportplatz, Vereinsheim und Veranstaltungen, auch in Vereinsfarben.</p>
+          <div class="tags">Netzhaken · Schilderhalter · Ersatzkappen</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABLAUF -->
+  <section id="ablauf">
+    <div class="wrap">
+      <div class="pos">Pos. 02 — Ablauf</div>
+      <h2>So läuft's ab</h2>
+      <p class="intro">Vom Foto bis zum fertigen Teil in vier Schritten. Du weißt immer vorher, was es kostet.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>Foto schicken</h3>
+          <p>Fotos von allen Seiten per WhatsApp, mit Lineal oder Münze daneben. Oder du schickst mir das Originalteil per Post.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>Festpreis bekommen</h3>
+          <p>Du bekommst einen Festpreis, bevor ich anfange. Kein Risiko, keine Überraschung.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>Konstruktion &amp; Probedruck</h3>
+          <p>Ich konstruiere das Teil am Rechner und drucke ein Probeteil. Eine Anpassung ist im Preis drin.</p>
+        </div>
+        <div class="step">
+          <div class="num">04</div>
+          <h3>Abholen oder per Post</h3>
+          <p>Du holst das Teil ab, oder ich schicke es dir. Die Datei bleibt gespeichert, Nachbestellen geht schnell und günstig.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEISPIELE -->
+  <section id="beispiele" class="dark">
+    <div class="wrap">
+      <div class="pos">Pos. 03 — Beispiele</div>
+      <h2>Vorher. Nachher.</h2>
+      <p class="intro">Drei typische Teile, wie ich sie nachbaue: links kaputt, rechts neu konstruiert. <span class="ph-text">[Später: echte Vorher-nachher-Fotos deiner Vorzeigeteile ergänzen]</span></p>
+      <div class="gallery">
+        <figure class="pair" style="margin:0">
+          <a href="img/beispiel-01-drehknopf.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img class="pair-img" src="img/beispiel-01-drehknopf.svg" alt="Zeichnung: links ein Drehknopf mit abgebrochenem Stück, rechts der nachgebaute Drehknopf mit 32 mm Durchmesser" width="600" height="356" loading="lazy"></a>
+          <figcaption><b>Beispiel 01</b> · Drehknopf Traktorkabine</figcaption>
+        </figure>
+        <figure class="pair" style="margin:0">
+          <a href="img/beispiel-02-clip.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img class="pair-img" src="img/beispiel-02-clip.svg" alt="Zeichnung: links ein Befestigungsclip mit abgebrochenem Haken, rechts der nachgebaute Clip mit Maßen" width="600" height="356" loading="lazy"></a>
+          <figcaption><b>Beispiel 02</b> · Clip Mittelkonsole Auto</figcaption>
+        </figure>
+        <figure class="pair" style="margin:0">
+          <a href="img/beispiel-03-wandhalter.svg" target="_blank" rel="noopener" title="Bild groß öffnen"><img class="pair-img" src="img/beispiel-03-wandhalter.svg" alt="Zeichnung: links ein Wandhalter mit abgebrochenem Arm, rechts der nachgebaute Halter mit zusätzlicher Verstärkungsrippe" width="600" height="356" loading="lazy"></a>
+          <figcaption><b>Beispiel 03</b> · Wandhalter Vereinsheim, jetzt mit Rippe</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- WERKSTOFFE -->
+  <section id="werkstoffe">
+    <div class="wrap">
+      <div class="pos">Pos. 04 — Werkstoffe</div>
+      <h2>Der richtige Kunststoff</h2>
+      <p class="intro">Nicht jedes Teil verträgt dasselbe. Ich wähle den Werkstoff danach, wo dein Teil sitzt und was es aushalten muss.</p>
+      <p class="swipe mono">Tabelle seitlich wischen →</p>
+      <div class="table-scroll">
+      <table class="mat">
+        <thead><tr><th>Werkstoff</th><th>Wärme bis etwa</th><th>Festigkeit</th><th>Zähigkeit</th><th>UV &amp; Wetter</th><th>Flexibel</th><th>Ideal für</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="7"><span>Vorrätig</span></td></tr>
+          <tr><td class="mono"><b>PLA</b></td><td class="mono">55 °C</td><td class="dots" aria-label="3 von 5"><span class="on">●●●</span><span class="off">○○</span></td><td class="dots" aria-label="2 von 5"><span class="on">●●</span><span class="off">○○○</span></td><td class="dots" aria-label="2 von 5"><span class="on">●●</span><span class="off">○○○</span></td><td class="dots" aria-label="1 von 5"><span class="on">●</span><span class="off">○○○○</span></td><td class="use">Innen und Haushalt, Halter ohne Wärme, Probeteile</td></tr>
+          <tr><td class="mono"><b>PETG</b></td><td class="mono">70 °C</td><td class="dots" aria-label="3 von 5"><span class="on">●●●</span><span class="off">○○</span></td><td class="dots" aria-label="4 von 5"><span class="on">●●●●</span><span class="off">○</span></td><td class="dots" aria-label="3 von 5"><span class="on">●●●</span><span class="off">○○</span></td><td class="dots" aria-label="2 von 5"><span class="on">●●</span><span class="off">○○○</span></td><td class="use">Robuste Halter und Clips, Wasserkontakt, draußen im Schatten</td></tr>
+          <tr><td class="mono"><b>ASA</b></td><td class="mono">90 °C</td><td class="dots" aria-label="3 von 5"><span class="on">●●●</span><span class="off">○○</span></td><td class="dots" aria-label="3 von 5"><span class="on">●●●</span><span class="off">○○</span></td><td class="dots" aria-label="5 von 5"><span class="on">●●●●●</span><span class="off"></span></td><td class="dots" aria-label="1 von 5"><span class="on">●</span><span class="off">○○○○</span></td><td class="use">Auto außen, Hof, pralle Sonne und Regen</td></tr>
+          <tr class="grp"><td colspan="7"><span>Auf Anfrage · Filament wird für deinen Auftrag bestellt</span></td></tr>
+          <tr><td class="mono"><b>TPU</b></td><td class="mono">60 °C</td><td class="dots" aria-label="1 von 5"><span class="on">●</span><span class="off">○○○○</span></td><td class="dots" aria-label="5 von 5"><span class="on">●●●●●</span><span class="off"></span></td><td class="dots" aria-label="3 von 5"><span class="on">●●●</span><span class="off">○○</span></td><td class="dots" aria-label="5 von 5"><span class="on">●●●●●</span><span class="off"></span></td><td class="use">Gummiartig: Puffer, Füße, Schutzkappen, Griffe, Kantenschutz</td></tr>
+          <tr><td class="mono"><b>PC</b></td><td class="mono">110 °C</td><td class="dots" aria-label="4 von 5"><span class="on">●●●●</span><span class="off">○</span></td><td class="dots" aria-label="5 von 5"><span class="on">●●●●●</span><span class="off"></span></td><td class="dots" aria-label="2 von 5"><span class="on">●●</span><span class="off">○○○</span></td><td class="dots" aria-label="1 von 5"><span class="on">●</span><span class="off">○○○○</span></td><td class="use">Teile nahe Motor, Lampe oder Heizung, hohe Schläge</td></tr>
+          <tr class="grp"><td colspan="7"><span>Auf Anfrage · faserverstärkt (CF = Kohlefaser)</span></td></tr>
+          <tr><td class="mono"><b>PETG-CF</b></td><td class="mono">75 °C</td><td class="dots" aria-label="4 von 5"><span class="on">●●●●</span><span class="off">○</span></td><td class="dots" aria-label="2 von 5"><span class="on">●●</span><span class="off">○○○</span></td><td class="dots" aria-label="3 von 5"><span class="on">●●●</span><span class="off">○○</span></td><td class="dots" aria-label="1 von 5"><span class="on">●</span><span class="off">○○○○</span></td><td class="use">Steife, maßhaltige Halter und Vorrichtungen</td></tr>
+          <tr><td class="mono"><b>PA-CF</b></td><td class="mono">150 °C</td><td class="dots" aria-label="5 von 5"><span class="on">●●●●●</span><span class="off"></span></td><td class="dots" aria-label="3 von 5"><span class="on">●●●</span><span class="off">○○</span></td><td class="dots" aria-label="3 von 5"><span class="on">●●●</span><span class="off">○○</span></td><td class="dots" aria-label="1 von 5"><span class="on">●</span><span class="off">○○○○</span></td><td class="use">Vorrichtungen unter Last, Teile mit Öl und Wärme</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Die Punkte vergleichen die Werkstoffe grob untereinander, mehr Punkte heißt mehr davon. Die Temperatur ist ein Richtwert: Darüber wird das Teil weich. Werkstoffe auf Anfrage brauchen ein paar Tage länger, das Material kostet dort 0,10 € pro Gramm.</p>
+    </div>
+  </section>
+
+  <!-- PREISE -->
+  <section id="preise" class="dark">
+    <div class="wrap">
+      <div class="pos">Pos. 05 — Preise</div>
+      <h2>Was es kostet</h2>
+      <p class="intro">Faire Preise, die vorher feststehen. Du zahlst für die Konstruktion einmal, jedes weitere Stück ist günstig.</p>
+      <div class="price-grid">
+        <ul class="price-list">
+          <li><span>Konstruktion</span><b>35 € / Std.</b></li>
+          <li><span>3D-Druck</span><b>2 € / Druckstunde</b></li>
+          <li><span>Material PLA, PETG, ASA</span><b>0,05 € / g</b></li>
+          <li><span>Werkstoffe auf Anfrage</span><b>0,10 € / g</b></li>
+          <li><span>Mindestpreis pro Auftrag</span><b>15 €</b></li>
+          <li><span>Abholung in Hohenlohe</span><b>kostenlos</b></li>
+          <li><span>Versand in Deutschland (bis 2 kg)</span><b>5,90 € pauschal</b></li>
+          <li><span>Nachbestellung</span><b>nur Druck + Material</b></li>
+        </ul>
+        <div>
+          <div class="calc">
+            <div class="row"><span>Beispiel: Drehknopf</span><span></span></div>
+            <div class="row"><span>Konstruktion 30 min</span><span>17,50 €</span></div>
+            <div class="row"><span>Druck 2 Std.</span><span>4,00 €</span></div>
+            <div class="row"><span>Material 30 g PETG</span><span>1,50 €</span></div>
+            <div class="row sum"><span>Gesamt</span><span>23,00 €</span></div>
+          </div>
+          <p class="note">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Die Preise sind Endpreise. Größere oder schwerere Teile verschicke ich nach Absprache. Jedes Teil wird nach deinen Maßen angefertigt, deshalb gibt es kein Widerrufsrecht (§ 312g Abs. 2 Nr. 1 BGB).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NICHT -->
+  <section id="grenzen">
+    <div class="wrap">
+      <div class="pos">Pos. 06 — Grenzen</div>
+      <h2>Ehrlich gesagt: Das mache ich nicht</h2>
+      <p class="intro">Manche Teile gehören nicht aus dem 3D-Drucker, weil bei einem Bruch Menschen zu Schaden kommen können. Da gehört ein Originalteil hin.</p>
+      <ul class="nogo">
+        <li>Bremse, Lenkung, Fahrwerk</li>
+        <li>Hebezeug, Leitern, Gurte</li>
+        <li>Schutzeinrichtungen an Maschinen</li>
+        <li>Teile an 230 V, Gas oder Kraftstoff</li>
+        <li>Spielzeug und Kindersitze</li>
+        <li>Teile für Lebensmittel und Trinkwasser</li>
+        <li>Fremde Logos und Markenzeichen</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ÜBER MICH -->
+  <section id="ueber-mich" class="dark">
+    <div class="wrap about">
+      <div class="ph"><span>Foto von dir<br>am Drucker</span></div>
+      <div>
+        <div class="pos">Pos. 07 — Über mich</div>
+        <h2>Hi, ich bin Basti.</h2>
+        <p class="intro" style="margin-bottom:16px">Ich studiere Maschinenbau und konstruiere jeden Tag. Mit TEILWERK bringe ich das in die Region: Teile, die es nicht mehr gibt, mache ich neu, sauber konstruiert und auf einem Bambu Lab P1S gedruckt.</p>
+        <p class="intro" style="margin-bottom:0">Ich komme aus <span class="ph-text">[Ort]</span>. In Hohenlohe holst du dein Teil nach Absprache ab. Alles, was in ein Päckchen passt, schicke ich dir auch per Post, deutschlandweit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRAGEN -->
+  <section id="fragen">
+    <div class="wrap">
+      <div class="pos">Pos. 08 — Fragen</div>
+      <h2>Häufige Fragen</h2>
+      <div style="margin-top:30px">
+        <details>
+          <summary>Wie genau wird das Teil?</summary>
+          <p>Für die allermeisten Teile mehr als genau genug. Weil Kunststoff beim Drucken minimal schwindet, gehört ein Probedruck immer dazu. So passt es am Ende wirklich.</p>
+        </details>
+        <details>
+          <summary>Wie lange dauert es?</summary>
+          <p>Meist wenige Tage, je nach Teil. Den Termin sage ich dir zusammen mit dem Preis.</p>
+        </details>
+        <details>
+          <summary>Brauchst du das Originalteil?</summary>
+          <p>Am besten ja, auch wenn es kaputt ist. Du kannst es vorbeibringen oder mir per Post schicken, dann kommt es mit dem neuen Teil zu dir zurück. Für einfache Teile reichen oft gute Fotos mit Maßstab und ein paar Maße.</p>
+        </details>
+        <details>
+          <summary>Kannst du das Teil auch schicken?</summary>
+          <p>Ja, in ganz Deutschland. Teile bis 2 kg, die in ein Päckchen passen, schicke ich für pauschal 5,90 €. Größere Teile nach Absprache oder zum Abholen in Hohenlohe.</p>
+        </details>
+        <details>
+          <summary>Welche Farben gibt es?</summary>
+          <p>Schwarz, Weiß, Grau und weitere, je nach Werkstoff. Frag einfach nach deiner Wunschfarbe.</p>
+        </details>
+        <details>
+          <summary>Welcher Werkstoff passt für mein Teil?</summary>
+          <p>Das schlage ich dir mit dem Preis vor. Sag mir einfach, wo das Teil sitzt: drinnen oder draußen, in der Sonne, nahe am Motor, mit Öl in Kontakt oder ob es nachgeben soll. Die Übersicht steht oben bei den Werkstoffen.</p>
+        </details>
+        <details>
+          <summary>Kann ich das Teil nachbestellen?</summary>
+          <p>Ja. Die Datei bleibt bei mir gespeichert, du zahlst beim nächsten Mal nur Druck und Material.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt" class="dark contact">
+    <div class="wrap">
+      <div class="pos">Pos. 09 — Kontakt</div>
+      <h2>Teil kaputt? Schick mir ein Foto.</h2>
+      <p class="intro">Am schnellsten per WhatsApp: Fotos von allen Seiten, Lineal oder Münze daneben, kurz dazuschreiben, wo das Teil sitzt. Ich melde mich mit Preis und Termin.</p>
+      <a class="btn btn-main" href="https://wa.me/49XXXXXXXXXXX?text=Hallo%20Basti%2C%20ich%20habe%20ein%20Teil%20f%C3%BCr%20dich%3A">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5 5.3 15.6A8.3 8.3 0 1 1 8.6 18.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        WhatsApp an <span class="mono">[deine Nummer]</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="titleblock">
+      <div><small>Firma</small><span class="brand">TEILWERK</span><br>Konstruktionsbüro</div>
+      <div><small>Inhaber</small>[Vorname Nachname]<br>[Straße Nr.], [PLZ Ort]</div>
+      <div><small>Lieferung</small>Abholung in Hohenlohe<br>Versand deutschlandweit</div>
+      <div><small>Blatt</small>1/1<br>© 2026</div>
+    </div>
+
+    <div class="legal">
+      <div id="impressum">
+        <h3>Impressum</h3>
+        <p>Angaben gemäß § 5 DDG</p>
+        <p class="ph-text">[Vorname Nachname]<br>TEILWERK Konstruktionsbüro<br>[Straße Hausnummer]<br>[PLZ Ort]</p>
+        <p>Telefon: <span class="ph-text">[Nummer]</span><br>E-Mail: <span class="ph-text">[Adresse]</span><br>Wirtschafts-Identifikationsnummer: <span class="ph-text">[sobald vergeben]</span></p>
+      </div>
+      <div id="datenschutz">
+        <h3>Datenschutz</h3>
+        <p class="ph-text">[Datenschutzerklärung hier einfügen, z. B. mit einem seriösen Generator erstellen und prüfen. Inhalt u. a.: wer verantwortlich ist, Hosting und Server-Protokolle, Kontakt per WhatsApp, Versand (Adresse geht an den Paketdienst), Rechte der Besucher.]</p>
+        <p>Diese Seite lädt keine Schriften, Videos oder Karten von fremden Servern und setzt keine Cookies.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
